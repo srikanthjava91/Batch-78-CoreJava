@@ -22,7 +22,7 @@ public class PersonalLoan extends LoanImpl {
 		int age = pl.getAge();
 		int cibil = pl.getCibilScore();
 
-		if (salary >= 100000.00 && age >= 23 && cibil >= 300 && cibil <= 900) {
+		if (salary >= 100000.00 && age >= 23 && cibil >= 300 && cibil <= 900 ) {
 			System.out.println("Congrtualtions !! You are ELigible for Personal Loan");
 			System.out.println("Your Rate Of Interest is : " + pl.getROI());
 		} else {
