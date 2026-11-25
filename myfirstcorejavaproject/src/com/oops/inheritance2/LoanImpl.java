@@ -2,10 +2,27 @@ package com.oops.inheritance2;
 
 import java.util.Scanner;
 
-public class LoanImpl {
-	static Scanner sc = new Scanner(System.in);
 
-	boolean isAadharValid() {
+//Super or Parent or Base 
+public class LoanImpl implements Loan{
+	static Scanner sc = new Scanner(System.in);
+	
+	private void info(){
+		System.out.println("Loan IMPL");
+	}
+	
+	protected Number welcome(String name) throws Throwable {
+		System.out.println("Welcome to Vcube Bank  mr : " + name);
+		return 10;
+	}
+	
+	public void hello(){
+		System.out.println("Hello Guys Good Morning ");
+		System.out.println("Hello method from Loan IMPL ");
+	}
+
+	@Override
+	public boolean isAadharValid() {
 		boolean isValid = false;
 
 		System.out.println("Enter your Aadhar card number ");
@@ -17,7 +34,8 @@ public class LoanImpl {
 	}
 
 	// ABCDE1234G
-	boolean isPanValid() {
+	@Override
+	public boolean isPanValid() {
 		boolean isValid = false;
 
 		System.out.println("Enter PAN Card details  ");
@@ -26,7 +44,8 @@ public class LoanImpl {
 		return isValid;
 	}
 
-	boolean isPhoneValid() {
+	@Override
+	public boolean isPhoneValid() {
 		boolean isValid = false;
 
 		System.out.println("Enter your Phone number : ");
@@ -35,7 +54,8 @@ public class LoanImpl {
 		return isValid;
 	}
 
-	double getROI() {
+	@Override
+	public double getROI() {
 
 		double roi = 20.0;
 
@@ -62,19 +82,22 @@ public class LoanImpl {
 		return roi;
 	}
 
-	int getCibilScore() {
+	@Override
+	public int getCibilScore() {
 		System.out.println("Enter Cibil Score ");
 		int cibil = sc.nextInt();
 		return cibil;
 	}
 
-	int getAge() {
+	@Override
+	public int getAge() {
 		System.out.println("Enter your age : ");
 		int age = sc.nextInt();
 		return age;
 	}
 
-	double getCustomerSalary() {
+	@Override
+	public double getCustomerSalary() {
 		System.out.println("Enter your Salary : ");
 		double salary = sc.nextDouble();
 		return salary;
